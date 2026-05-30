@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarity86 &middot; AI Act Article 86 explainer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">&#9878;&#65039;</span>
+      <div>
+        <h1>Clarity86</h1>
+        <p>Do you have the right to an explanation of an AI-supported decision?</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- progress stepper -->
+  <ol class="stepper" id="stepper">
+    <li data-step="1" class="active">Scope</li>
+    <li data-step="2">Your situation</li>
+    <li data-step="3">Clarify</li>
+    <li data-step="4">Assessment</li>
+    <li data-step="5">Request</li>
+  </ol>
+
+  <main>
+    <!-- STEP 1: jurisdiction gate -->
+    <section class="card step" id="step-1">
+      <h2>Step 1 &middot; Territorial scope</h2>
+      <p class="muted">Article 86 of the EU AI Act applies within the European Union.
+        Answer two quick questions.</p>
+
+      <div class="question">
+        <span>Are you located in the EU?</span>
+        <div class="toggle" data-q="eu">
+          <button data-val="yes">Yes</button>
+          <button data-val="no">No</button>
+        </div>
+      </div>
+
+      <div class="question">
+        <span>Was the decision taken or used in the EU?</span>
+        <div class="toggle" data-q="decision">
+          <button data-val="yes">Yes</button>
+          <button data-val="no">No</button>
+        </div>
+      </div>
+
+      <button class="primary" id="toScenario" disabled>Continue</button>
+      <div class="notice error hidden" id="scopeError"></div>
+    </section>
+
+    <!-- STEP 2: scenario -->
+    <section class="card step hidden" id="step-2">
+      <h2>Step 2 &middot; Describe your situation</h2>
+      <p class="muted">In your own words, what happened? Mention the decision, who
+        made it, and any AI/automated system involved.</p>
+      <textarea id="scenario" rows="6" placeholder="e.g. My bank rejected my loan application. They told me an automated scoring system flagged me as high risk, and a clerk confirmed the refusal."></textarea>
+      <button class="primary" id="toClarify">Assess my case</button>
+    </section>
+
+    <!-- STEP 3: clarification -->
+    <section class="card step hidden" id="step-3">
+      <h2>Step 3 &middot; A few clarifications</h2>
+      <p class="muted">To assess your case accurately, please answer these:</p>
+      <div id="clarifyQuestions"></div>
+      <div class="row">
+        <button class="ghost" id="skipClarify">Skip</button>
+        <button class="primary" id="submitClarify">Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: results -->
+    <section class="step hidden" id="step-4">
+      <div class="card overall" id="overall"></div>
+
+      <h2 class="section-title">The five conditions of Article 86</h2>
+      <p class="muted center">All five must be satisfied for the right to apply.
+        Click any card for the legal reference and an explanation.</p>
+
+      <div class="grid" id="conditions"></div>
+
+<button class="primary hidden" id="generateRequest">
+        Draft my Art.&nbsp;86 Request for Explanation
+      </button>
+      <button class="ghost" id="restart">Start over</button>
+    </section>
+
+    <!-- STEP 5: Art. 86 request letter -->
+    <section class="card step hidden" id="step-5">
+      <h2>Step 5 &middot; Your Request for Explanation under Art.&nbsp;86 AIA</h2>
+      <p class="muted">
+        Review the formal request below, then copy or print it and send it to the
+        deployer of the AI system. This is informational support and does not
+        constitute legal advice.
+      </p>
+      <div class="request-doc" id="requestText"></div>
+      <div class="row">
+        <button class="ghost" id="backToAssessment">Back to assessment</button>
+        <button class="primary" id="copyRequest">Copy to clipboard</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- modal for reference + explanation -->
+  <div class="modal-backdrop hidden" id="modal">
+    <div class="modal">
+      <button class="close" id="modalClose">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="loading">
+    <div class="spinner"></div>
+    <p id="loadingText">Running neurosymbolic assessment…</p>
+  </div>
+
+  <footer>
+    <p>This tool provides informational support and does not constitute legal advice.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

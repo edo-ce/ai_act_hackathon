@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <rect width="400" height="240" rx="12" fill="#0f2a4a"/>
+  <rect x="10" y="10" width="380" height="220" rx="8" fill="none" stroke="#3b82f6" stroke-dasharray="6 6"/>
+  <text x="200" y="70" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle" letter-spacing="1">DUMMY LEGAL PRINT</text>
+  <text x="200" y="120" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" text-anchor="middle"><tspan x="200" dy="0">SCHUFA C-634/21</tspan><tspan x="200" dy="34">Legal / significant</tspan><tspan x="200" dy="34">effect</tspan></text>
+</svg>
